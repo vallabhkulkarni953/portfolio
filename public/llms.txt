@@ -10,19 +10,19 @@ Vallabh Kulkarni is an Associate Software Engineer at OneSolve building mission-
 - **25+ Hours/Month Maintenance Saved**: Delivered via 5 custom SDK connectors (Workato, SendBlue, LogiSense).
 - **+30% Order Processing Speed**: Modular connector architecture across 40+ production recipes.
 - **6 Major Production Releases**: Managed deployment, safeguards, rollback plans, and zero data loss.
-- **4 Workato Certifications**: Technical Developer, Automation Pro I, II, III.
-- **Academic & Algorithmic Excellence**: 9.05 / 10 CGPA from PCCOE Pune, 250+ LeetCode problems solved.
+- **6 Workato Certifications**: Technical Developer, Technical Architect, Solution Consultant, Automation Pro I, II, III.
+- **Academic & Algorithmic Excellence**: 9.05 / 10 CGPA from PCCOE Pune, 260+ LeetCode problems solved.
 
 ## Core Technical Stack
 - **Languages**: Python, SQL, TypeScript, JavaScript, HTML/CSS
-- **Automation & Integrations**: Workato SDK Connectors, Salesforce (SFDC), LogiSense, NetSuite, REST APIs, Webhooks
-- **AI & Data**: Gemini API, BigQuery, AWS S3 & IAM Roles, Deep Learning, MySQL
+- **Automation & Integrations**: Workato SDK Connectors, Salesforce (SFDC), LogiSense, NetSuite, Shopify, Marketo, Sendoso, Trigger.dev, REST APIs, Webhooks
+- **AI & Data**: Gemini API, MCP Development, Agentic AI, Claude Development, PostgreSQL, BigQuery, AWS S3 & IAM Roles, Deep Learning, MySQL
 - **Developer Tools**: Git, Postman, VS Code, Next.js, Tailwind CSS
 
 ## Primary Links
 - [Website](https://vallabhkulkarni.com): Official engineering portfolio & project showcase
 - [About](https://vallabhkulkarni.com/about): Technical focus, career background, and education
-- [Work Projects](https://vallabhkulkarni.com/work): Enterprise case studies (SendBlue, Forma AI, Order-to-Cash)
+- [Work Projects](https://vallabhkulkarni.com/work): Enterprise case studies (Rewards & Loyalty, SendBlue, Forma AI, Order-to-Cash)
 - [Resume](https://vallabhkulkarni.com/resume): Web & PDF resume
 - [Contact](https://vallabhkulkarni.com/contact): Direct outreach, collaboration inquiries, and contact form
 - [GitHub](https://github.com/vallabhkulkarni953): Technical repositories and open source code

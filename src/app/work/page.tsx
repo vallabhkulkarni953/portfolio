@@ -106,6 +106,16 @@ export default function Work() {
         position: 1,
         item: {
           '@type': 'CreativeWork',
+          name: 'Enterprise Rewards & Loyalty Platform',
+          description: 'Full-stack React/TypeScript/Node.js console, PostgreSQL ACID schema, 24 Workato recipes, and 12 API endpoints automating 300+ monthly redemptions and 75+ gift card fulfillments across 8 systems.',
+          author: { '@type': 'Person', name: 'Vallabh Kulkarni' }
+        }
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        item: {
+          '@type': 'CreativeWork',
           name: 'Custom Workato SDK Connector Architecture',
           description: 'Standardized REST API wrapping, OAuth2 authentication, and 429 rate-limiting retries saving 25+ hours/month.',
           author: { '@type': 'Person', name: 'Vallabh Kulkarni' }
@@ -113,7 +123,7 @@ export default function Work() {
       },
       {
         '@type': 'ListItem',
-        position: 2,
+        position: 3,
         item: {
           '@type': 'CreativeWork',
           name: 'UKG Enterprise Data Pipeline (-87% Runtime)',
@@ -123,7 +133,7 @@ export default function Work() {
       },
       {
         '@type': 'ListItem',
-        position: 3,
+        position: 4,
         item: {
           '@type': 'CreativeWork',
           name: 'Order-to-Cash & NetSuite Workflow Optimization',

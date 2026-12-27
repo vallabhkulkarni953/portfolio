@@ -15,7 +15,7 @@ export function AboutClient() {
         item: {
           '@type': 'Role',
           roleName: 'Associate Software Engineer',
-          startDate: '2024-08',
+          startDate: '2025-07',
           worksFor: {
             '@type': 'Organization',
             name: 'OneSolve'
@@ -29,7 +29,7 @@ export function AboutClient() {
     {
       company: 'OneSolve',
       role: 'Associate Software Engineer',
-      period: 'Aug 2024 – Present',
+      period: 'Jul 2025 – Present',
       location: 'California, USA (Remote)',
       highlights: [
         'Promoted within 12 months for technical excellence and client execution',
@@ -43,7 +43,7 @@ export function AboutClient() {
     {
       company: 'OneSolve',
       role: 'Software Engineer Intern',
-      period: 'Nov 2023 – Aug 2024',
+      period: 'Feb 2025 – Jun 2025',
       location: 'California, USA (Remote)',
       highlights: [
         'Earned all 4 Workato certifications (Pro I, II, III & Technical Developer)',
@@ -54,7 +54,7 @@ export function AboutClient() {
     {
       company: 'MediMaze Solutions',
       role: 'Data Science Intern',
-      period: 'Jun 2023 – Oct 2023',
+      period: 'May 2024 – Jul 2024',
       location: 'Pune, India',
       highlights: [
         'Developed medical imaging deep learning solutions working with DICOM images',

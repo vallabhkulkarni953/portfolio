@@ -114,7 +114,7 @@ export function ContactClient() {
         name: 'What enterprise automation platforms does Vallabh specialize in?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'He holds 4 Workato Pro certifications and specializes in Python, SQL, Salesforce, NetSuite, LogiSense, BigQuery, AWS S3/IAM, and Gemini AI integration.',
+          text: 'He holds Workato Technical Developer, Technical Architect, Solution Consultant, and Automation Pro I-III certifications, and specializes in Python, SQL, PostgreSQL, Salesforce, NetSuite, LogiSense, Trigger.dev, BigQuery, AWS S3/IAM, MCP, and Gemini AI integration.',
         },
       },
     ],
@@ -127,7 +127,7 @@ export function ContactClient() {
     },
     {
       q: 'What enterprise platforms does Vallabh specialize in?',
-      a: 'He holds 4 Workato certifications (Technical Developer, Pro I, II, III) and works extensively with Salesforce, LogiSense, NetSuite, AWS S3/IAM, BigQuery, and Gemini API.',
+      a: 'He holds Workato certifications (Technical Developer, Technical Architect, Solution Consultant, Automation Pro I, II, III) and works extensively with Salesforce, LogiSense, NetSuite, Trigger.dev, PostgreSQL, AWS S3/IAM, BigQuery, MCP, and Gemini API.',
     },
     {
       q: 'What clients has Vallabh worked with?',

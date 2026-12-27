@@ -144,7 +144,7 @@ export function HomeClient() {
 
             <div className="p-6 rounded-2xl bg-background/80 border border-border hover:border-accent/40 transition-all space-y-2">
               <div className="text-3xl md:text-4xl font-bold text-accent tracking-tight font-mono">
-                <AnimatedCounter value={250} suffix="+" />
+                <AnimatedCounter value={260} suffix="+" />
               </div>
               <p className="text-xs font-mono text-secondary uppercase tracking-wider font-medium">
                 LeetCode Solved

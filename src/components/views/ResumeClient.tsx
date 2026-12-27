@@ -128,13 +128,13 @@ export function ResumeClient() {
                 <span className="font-bold text-primary print:text-black">Integration & Automation:</span> Workato SDK Connectors, Salesforce (SFDC), LogiSense, NetSuite, REST APIs, Webhooks
               </p>
               <p>
-                <span className="font-bold text-primary print:text-black">Cloud & Infrastructure:</span> AWS (S3, IAM Roles, Policies), BigQuery, Looker, Hex
+                <span className="font-bold text-primary print:text-black">Cloud &amp; Infrastructure:</span> AWS (S3, IAM Roles, Policies), Trigger.dev, BigQuery, Looker, Hex
               </p>
               <p>
-                <span className="font-bold text-primary print:text-black">AI & LLMs:</span> Gemini API, MCP, Structured Prompt Engineering, Deep Learning
+                <span className="font-bold text-primary print:text-black">AI &amp; LLMs:</span> Gemini API, MCP Development, Agentic AI, Claude Development, Structured Prompt Engineering, Deep Learning
               </p>
               <p>
-                <span className="font-bold text-primary print:text-black">Databases & Tools:</span> MySQL, MongoDB, BigQuery, Git, Postman, VS Code
+                <span className="font-bold text-primary print:text-black">Databases &amp; Tools:</span> PostgreSQL, MySQL, MongoDB, BigQuery, Git, GitHub, Postman, VS Code
               </p>
             </div>
           </section>
@@ -159,7 +159,7 @@ export function ResumeClient() {
                   Associate Software Engineer
                 </p>
                 <span className="text-xs font-mono text-secondary print:text-gray-600">
-                  Aug 2024 – Present
+                  Jul 2025 – Present
                 </span>
               </div>
 
@@ -168,7 +168,7 @@ export function ResumeClient() {
                   Software Engineer Intern
                 </p>
                 <span className="text-xs font-mono text-secondary print:text-gray-600">
-                  Nov 2023 – Aug 2024
+                  Feb 2025 – Jun 2025
                 </span>
               </div>
 
@@ -207,7 +207,7 @@ export function ResumeClient() {
                   Data Science Intern
                 </p>
                 <span className="text-xs font-mono text-secondary print:text-gray-600">
-                  Jun 2023 – Oct 2023
+                  May 2024 – Jul 2024
                 </span>
               </div>
 
@@ -227,13 +227,13 @@ export function ResumeClient() {
 
             <ul className="list-disc ml-4 text-xs md:text-sm space-y-1.5 text-secondary print:text-black">
               <li>
-                Workato Certified: Technical Developer, Automation Pro I, Automation Pro II, and Automation Pro III.
+                Workato Certified: Technical Developer, Technical Architect, Solution Consultant, Automation Pro I, Automation Pro II, and Automation Pro III.
               </li>
               <li>
-                Published research in International Research Journal of Engineering and Technology (IRJET) on Big Data Privacy and Security.
+                Published research on &ldquo;Optimized Deep Learning Approach for Pneumonia Detection using Chest X-Ray Images&rdquo; in a Scopus-indexed journal, and in International Research Journal of Engineering and Technology (IRJET) on Big Data Privacy and Security.
               </li>
               <li>
-                Solved 250+ algorithmic problems on LeetCode. 4★ in Python & 5★ in C++ on HackerRank.
+                Solved 260+ algorithmic problems on LeetCode. 4★ in Python &amp; 5★ in C++ on HackerRank.
               </li>
             </ul>
           </section>

@@ -46,8 +46,8 @@ export function TerminalWidget() {
           <div className="space-y-1.5 text-xs font-mono text-secondary">
             <p><span className="text-primary font-bold">Languages:</span> Python, SQL, TypeScript, JavaScript, HTML/CSS</p>
             <p><span className="text-primary font-bold">Automation & SDK:</span> Workato (4x Certifications), Salesforce, LogiSense, REST APIs</p>
-            <p><span className="text-primary font-bold">AI & Cloud:</span> Gemini API, BigQuery, AWS S3 & IAM, Vertex AI, Prompt Engineering</p>
-            <p><span className="text-primary font-bold">Databases:</span> MySQL, BigQuery, MongoDB</p>
+            <p><span className="text-primary font-bold">AI &amp; Cloud:</span> Gemini API, MCP Development, Agentic AI, Claude Development, Trigger.dev, BigQuery, AWS S3 &amp; IAM</p>
+            <p><span className="text-primary font-bold">Databases:</span> PostgreSQL, MySQL, BigQuery, MongoDB</p>
           </div>
         );
         break;
@@ -64,9 +64,9 @@ export function TerminalWidget() {
       case 'experience':
         res = (
           <div className="space-y-1.5 text-xs font-mono text-secondary">
-            <p><span className="text-accent font-bold">OneSolve</span> — Associate Software Engineer (Aug 2024 - Present)</p>
-            <p><span className="text-accent font-bold">OneSolve</span> — Software Engineer Intern (Nov 2023 - Aug 2024)</p>
-            <p><span className="text-accent font-bold">MediMaze Solutions</span> — Data Science Intern (Jun 2023 - Oct 2023)</p>
+            <p><span className="text-accent font-bold">OneSolve</span> — Associate Software Engineer (Jul 2025 - Present)</p>
+            <p><span className="text-accent font-bold">OneSolve</span> — Software Engineer Intern (Feb 2025 - Jun 2025)</p>
+            <p><span className="text-accent font-bold">MediMaze Solutions</span> — Data Science Intern (May 2024 - Jul 2024)</p>
           </div>
         );
         break;

@@ -4,16 +4,44 @@ import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
 export function FilterableWorkGrid() {
-  const [activeTab, setActiveTab] = useState<'all' | 'ai' | 'automation' | 'data'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'fullstack' | 'ai' | 'automation' | 'data'>('all');
 
-  const tabs: Array<{ id: 'all' | 'ai' | 'automation' | 'data'; label: string }> = [
+  const tabs: Array<{ id: 'all' | 'fullstack' | 'ai' | 'automation' | 'data'; label: string }> = [
     { id: 'all', label: 'All Deployments' },
+    { id: 'fullstack', label: 'Full-Stack & Backend' },
     { id: 'ai', label: 'AI & Machine Learning' },
     { id: 'automation', label: 'Enterprise Automation' },
     { id: 'data', label: 'Data Infrastructure' },
   ];
 
   const projects = [
+    {
+      id: "rewards-loyalty-platform",
+      category: "fullstack",
+      title: "Enterprise Rewards & Loyalty Platform",
+      role: "Full-Stack & Integration Engineer",
+      badge: "Full-Stack & Loyalty Systems",
+      summary:
+        "Designed and developed a loyalty program business process and full-stack application automating monthly points calculations, bulk dynamic emailing, customer redemptions, and digital gift card fulfillments with ACID transactions and a secure web console.",
+      stack: [
+        "Workato",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Shopify",
+        "Marketo",
+        "Sendoso",
+        "Salesforce",
+      ],
+      highlights: [
+        "Identified discrepancies and logical errors in the legacy loyalty program, proposing and implementing an automated end-to-end process for monthly points calculations, campaign tracking, redemption handling, and gift card fulfillments.",
+        "Engineered 24 Workato recipes and 12 API endpoints to orchestrate monthly points calculations from PostgreSQL, 300+ monthly redemptions, and 75+ monthly digital gift card fulfillments across 8 systems.",
+        "Migrated spreadsheet-based tracking to PostgreSQL with database-enforced uniqueness (one redemption per account per month), idempotent credit updates, and Slack failure alerts to prevent duplicate payouts.",
+        "Built a full-stack React, TypeScript, and Node.js console behind company sign-in for bulk CSV credit uploads, CRUD operations on balances and redemptions, conflict-checked edits, audit logging, and one-click exception review.",
+        "Automated partial and per-card fulfillment through Sendoso and Shopify using single-use discount codes tied to redemption IDs, ensuring failed card sends never mark an entire order fulfilled.",
+      ],
+    },
     {
       id: "sendblue-sms",
       category: "ai",
