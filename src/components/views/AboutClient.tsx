@@ -1,6 +1,7 @@
 "use client";
 
 import { PageTransition } from '@/src/components/PageTransition';
+import { safeJsonLd } from '@/src/lib/jsonLd';
 import { Briefcase, Users } from 'lucide-react';
 
 export function AboutClient() {
@@ -36,7 +37,7 @@ export function AboutClient() {
         'Reduced order processing cycle times by 30% across 40+ production workflows',
         'Resolved 10+ critical production issues spanning Salesforce, NetSuite, and LogiSense',
         'Built AI-powered response classification platforms using Gemini API',
-        'Partnered with Silicon Valley enterprise clients including Fastly and Dandy'
+        'Partnered with Silicon Valley enterprise clients on high-volume production integrations'
       ]
     },
     {
@@ -67,7 +68,7 @@ export function AboutClient() {
       {/* Native JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(experienceSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(experienceSchema) }}
       />
 
       {/* Story Section */}
@@ -81,7 +82,7 @@ export function AboutClient() {
 
         <div className="glass-panel p-8 md:p-10 rounded-2xl space-y-6 text-secondary text-base md:text-lg leading-relaxed">
           <p className="text-2xl font-bold text-primary gradient-text">
-            Hello, I'm Vallabh Kulkarni.
+            Hello, I&apos;m Vallabh Kulkarni.
           </p>
           <p>
             I am an Associate Software Engineer with expertise spanning

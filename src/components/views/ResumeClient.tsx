@@ -17,15 +17,6 @@ export function ResumeClient() {
     window.print();
   };
 
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/Vallabh_Kulkarni_Resume_18_07_2026.pdf";
-    link.download = "Vallabh_Kulkarni_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
     <PageTransition>
       <div className="max-w-4xl mx-auto px-6 py-12 md:py-20">
@@ -45,13 +36,14 @@ export function ResumeClient() {
               Print Web Resume
             </button>
 
-            <button
-              onClick={handleDownload}
+            <a
+              href="/Vallabh_Kulkarni_Resume_18_07_2026.pdf"
+              download="Vallabh_Kulkarni_Resume.pdf"
               className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2 bg-accent text-background rounded-lg font-bold hover:bg-accent-light transition-all shadow-md shadow-accent/10"
             >
               <Download size={15} />
               Download PDF
-            </button>
+            </a>
           </div>
         </div>
 
@@ -84,7 +76,7 @@ export function ResumeClient() {
               <a
                 href="https://linkedin.com/in/vallabhkul953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-accent transition-colors"
               >
                 <Linkedin size={14} className="text-accent print:text-black" />
@@ -94,7 +86,7 @@ export function ResumeClient() {
               <a
                 href="https://github.com/vallabhkulkarni953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-accent transition-colors"
               >
                 <Github size={14} className="text-accent print:text-black" />
@@ -194,7 +186,7 @@ export function ResumeClient() {
                   Delivered 6 major production releases across enterprise integration platforms, managing testing, deployment, safeguards, and issue resolution.
                 </li>
                 <li>
-                  Partnered with Silicon Valley clients including Fastly and Dandy to deliver high-volume production integrations across CRM, ERP, and cloud platforms.
+                  Partnered with Silicon Valley enterprise clients to deliver high-volume production integrations across CRM, ERP, and cloud platforms.
                 </li>
               </ul>
             </div>

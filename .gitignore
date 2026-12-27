@@ -16,6 +16,7 @@ dist-ssr/
 .next/
 out/
 build/
+*.tsbuildinfo
 
 # 🚨 ENV FILES (CRITICAL FIX)
 .env

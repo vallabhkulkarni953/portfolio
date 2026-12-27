@@ -3,7 +3,7 @@
 > Associate Software Engineer specializing in Enterprise Automation, AI Engineering, Workato SDK Connectors, and Cloud Data Pipelines.
 
 ## Profile Summary
-Vallabh Kulkarni is an Associate Software Engineer at OneSolve building mission-critical enterprise backend integrations, AI workflows, and data pipelines for Silicon Valley enterprise clients including Fastly and Dandy.
+Vallabh Kulkarni is an Associate Software Engineer at OneSolve building mission-critical enterprise backend integrations, AI workflows, and data pipelines for Silicon Valley enterprise clients.
 
 ## Verified Key Engineering Metrics
 - **-87% UKG Pipeline Runtime**: Query optimization & self-join restructuring.

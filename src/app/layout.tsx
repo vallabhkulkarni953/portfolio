@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { NavigationShell } from '../components/NavigationShell';
+import { safeJsonLd } from '@/src/lib/jsonLd';
 import "./globals.css";
 
 const siteUrl = 'https://vallabhkulkarni.com';
@@ -162,7 +163,7 @@ export default function RootLayout({ children }: { children: React.ReactNode; })
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${inter.variable} ${jetBrainsMono.variable}`}>
       <head>
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="Markdown Profile Summary" />
         <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full Case Studies Markdown" />
@@ -170,12 +171,9 @@ export default function RootLayout({ children }: { children: React.ReactNode; })
       <body className="bg-background text-primary antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchemaGraph) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(globalSchemaGraph) }}
         />
-        <NavigationShell 
-          interVariable={inter.variable} 
-          monoVariable={jetBrainsMono.variable}
-        >
+        <NavigationShell>
           {children}
         </NavigationShell>
       </body>

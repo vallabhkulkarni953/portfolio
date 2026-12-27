@@ -7,6 +7,7 @@ import { PageTransition } from '../PageTransition';
 import { AnimatedCounter } from '../AnimatedCounter';
 import { AvailabilityBadge } from '../AvailabilityBadge';
 import { TerminalWidget } from '../TerminalWidget';
+import { safeJsonLd } from '@/src/lib/jsonLd';
 
 export function HomeClient() {
   const personSchema = {
@@ -23,7 +24,7 @@ export function HomeClient() {
       {/* Native JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(personSchema) }}
       />
 
       {/* Hero Section */}
@@ -95,7 +96,7 @@ export function HomeClient() {
         <div className="mb-6 flex items-center justify-between">
           <div>
             <p className="font-mono text-accent text-xs mb-1">&gt; terminal_playground.sh</p>
-            <h2 className="text-2xl font-bold tracking-tight text-primary">How can you interact with Vallabh's profile via CLI?</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-primary">How can you interact with Vallabh&apos;s profile via CLI?</h2>
           </div>
           <span className="hidden sm:inline-block font-mono text-xs text-tertiary">Type commands or click quick options</span>
         </div>

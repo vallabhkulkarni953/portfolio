@@ -15,13 +15,15 @@ import {
 
 import { PageTransition } from '@/src/components/PageTransition';
 import { LocalTimeClock } from '@/src/components/LocalTimeClock';
+import { safeJsonLd } from '@/src/lib/jsonLd';
 
 const APPS_SCRIPT_URL = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
 
 export function ContactClient() {
   const [formStatus, setFormStatus] = useState<
-    'idle' | 'submitting' | 'success'
+    'idle' | 'submitting' | 'success' | 'error'
   >('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -34,20 +36,39 @@ export function ContactClient() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText('vallabhkul953@gmail.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    navigator.clipboard?.writeText('vallabhkul953@gmail.com')
+      .then(() => {
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2000);
+      })
+      .catch(() => {
+        // Clipboard unavailable in this context
+      });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (website) return; // Honeypot bot prevention
+    if (website || formStatus === 'submitting') return; // Honeypot & double-submit prevention
 
+    const trimmed = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim(),
+      message: formData.message.trim(),
+    };
+
+    if (!trimmed.name || !trimmed.email || !trimmed.message) {
+      setErrorMessage('Please fill in your name, email, and message.');
+      setFormStatus('error');
+      return;
+    }
+
+    setErrorMessage('');
     setFormStatus('submitting');
 
     try {
-      if (!APPS_SCRIPT_URL) {
-        throw new Error("Missing NEXT_PUBLIC_APPS_SCRIPT_URL environment variable.");
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://')) {
+        throw new Error('Contact form endpoint is not configured securely.');
       }
 
       await fetch(APPS_SCRIPT_URL, {
@@ -57,7 +78,7 @@ export function ContactClient() {
           'Content-Type': 'text/plain',
         },
         body: JSON.stringify({
-          ...formData,
+          ...trimmed,
           source: 'Portfolio Website',
         }),
       });
@@ -70,10 +91,9 @@ export function ContactClient() {
         company: '',
         message: '',
       });
-    } catch (error) {
-      console.error(error);
-      setFormStatus('idle');
-      alert('Something went wrong. Please contact me directly at vallabhkul953@gmail.com');
+    } catch {
+      setErrorMessage('Something went wrong. Please email me directly at vallabhkul953@gmail.com.');
+      setFormStatus('error');
     }
   };
 
@@ -111,7 +131,7 @@ export function ContactClient() {
     },
     {
       q: 'What clients has Vallabh worked with?',
-      a: 'He has engineered enterprise deployments for Silicon Valley clients including Fastly and Dandy across Order-to-Cash, compensation pipelines, and SMS AI platforms.',
+      a: 'He has engineered enterprise deployments for Silicon Valley clients across Order-to-Cash, compensation pipelines, and SMS AI platforms.',
     },
     {
       q: 'What is Vallabh\'s key technical achievement?',
@@ -128,7 +148,7 @@ export function ContactClient() {
       {/* Native JSON-LD FAQ Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">
@@ -138,10 +158,10 @@ export function ContactClient() {
             <div>
               <p className="font-mono text-accent text-xs mb-3 font-semibold">&gt; contact.sh</p>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary mb-4">
-                Let's Build Something Great Together
+                Let&apos;s Build Something Great Together
               </h1>
               <p className="text-base md:text-lg text-secondary leading-relaxed">
-                Whether you're looking for an Enterprise Automation Engineer, AI/ML Specialist, Software Engineer, or technical collaborator, I'd love to hear from you.
+                Whether you&apos;re looking for an Enterprise Automation Engineer, AI/ML Specialist, Software Engineer, or technical collaborator, I&apos;d love to hear from you.
               </p>
             </div>
 
@@ -173,7 +193,7 @@ export function ContactClient() {
               <a
                 href="https://linkedin.com/in/vallabhkul953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="glass-panel p-5 rounded-2xl flex items-center justify-between group hover:border-accent/40"
               >
                 <div className="flex items-center gap-4">
@@ -191,7 +211,7 @@ export function ContactClient() {
               <a
                 href="https://github.com/vallabhkulkarni953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="glass-panel p-5 rounded-2xl flex items-center justify-between group hover:border-accent/40"
               >
                 <div className="flex items-center gap-4">
@@ -217,7 +237,7 @@ export function ContactClient() {
                 </div>
                 <h3 className="text-2xl font-bold text-primary">Message Sent Successfully</h3>
                 <p className="text-sm text-secondary max-w-sm">
-                  Thank you for reaching out! Your message has been received and I'll get back to you as soon as possible.
+                  Thank you for reaching out! Your message has been received and I&apos;ll get back to you as soon as possible.
                 </p>
                 <button
                   onClick={() => setFormStatus('idle')}
@@ -234,14 +254,22 @@ export function ContactClient() {
                 </div>
 
                 {/* Honeypot */}
-                <div className="hidden">
+                <div className="hidden" aria-hidden="true">
                   <input
                     type="text"
+                    name="website"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     autoComplete="off"
+                    tabIndex={-1}
                   />
                 </div>
+
+                {formStatus === 'error' && errorMessage && (
+                  <div role="alert" className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-xs font-mono">
+                    {errorMessage}
+                  </div>
+                )}
 
                 <div>
                   <label htmlFor="name" className="block mb-2 text-xs font-mono text-secondary uppercase tracking-wider font-semibold">
@@ -251,6 +279,7 @@ export function ContactClient() {
                     required
                     type="text"
                     id="name"
+                    maxLength={120}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="John Doe"
@@ -266,6 +295,7 @@ export function ContactClient() {
                     required
                     type="email"
                     id="email"
+                    maxLength={180}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="john@company.com"
@@ -280,9 +310,10 @@ export function ContactClient() {
                   <input
                     type="text"
                     id="company"
+                    maxLength={150}
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="Fastly / Dandy / Self-Employed"
+                    placeholder="Acme Corp / Self-Employed"
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background/80 text-primary text-sm focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
@@ -295,6 +326,7 @@ export function ContactClient() {
                     required
                     id="message"
                     rows={4}
+                    maxLength={3000}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project, role, or integration challenges..."

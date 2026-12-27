@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FilterableWorkGrid } from "@/src/components/FilterableWorkGrid";
+import { safeJsonLd } from "@/src/lib/jsonLd";
 
 const siteUrl = 'https://vallabhkulkarni.com';
 
@@ -137,7 +138,7 @@ export default function Work() {
     <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(workSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(workSchema) }}
       />
 
       {/* Section Header */}

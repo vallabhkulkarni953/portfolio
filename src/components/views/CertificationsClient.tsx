@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PageTransition } from "@/src/components/PageTransition";
+import { safeJsonLd } from "@/src/lib/jsonLd";
 import {
   Award,
   ShieldCheck,
@@ -12,6 +13,13 @@ import {
 
 export function CertificationsClient() {
   const [filter, setFilter] = useState<"all" | "workato" | "ai" | "engineering">("all");
+
+  const tabs: Array<{ id: "all" | "workato" | "ai" | "engineering"; label: string }> = [
+    { id: "all", label: "All Credentials" },
+    { id: "workato", label: "Workato Enterprise (4x)" },
+    { id: "ai", label: "AI & Google Cloud" },
+    { id: "engineering", label: "Software Engineering" },
+  ];
 
   const certifications = [
     {
@@ -100,7 +108,7 @@ export function CertificationsClient() {
       date: "2023",
       url: "https://www.udemy.com/certificate/UC-8575662a-3a92-4742-bb34-08d1b87af1b4/",
       skills: ["Python OOP", "Data Processing", "File I/O & Automation", "Decorator Patterns"],
-      description: "In-depth technical training covering Python data structures, object-oriented programming, decoratory functions, and backend automation scripting."
+      description: "In-depth technical training covering Python data structures, object-oriented programming, decorator functions, and backend automation scripting."
     }
   ];
 
@@ -132,7 +140,7 @@ export function CertificationsClient() {
     <PageTransition>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(certSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(certSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">
@@ -154,15 +162,10 @@ export function CertificationsClient() {
 
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 p-1.5 bg-surface/80 border border-border rounded-xl w-fit mb-12">
-          {[
-            { id: "all", label: "All Credentials" },
-            { id: "workato", label: "Workato Enterprise (4x)" },
-            { id: "ai", label: "AI & Google Cloud" },
-            { id: "engineering", label: "Software Engineering" },
-          ].map((tab) => (
+          {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setFilter(tab.id as any)}
+              onClick={() => setFilter(tab.id)}
               className={`px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all ${
                 filter === tab.id
                   ? "bg-accent text-background font-bold shadow-md shadow-accent/20"
@@ -221,7 +224,7 @@ export function CertificationsClient() {
               <a
                 href={cert.url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-mono text-accent hover:text-accent-light transition-colors group/link"
               >
                 <span className="flex items-center gap-1.5 font-medium">

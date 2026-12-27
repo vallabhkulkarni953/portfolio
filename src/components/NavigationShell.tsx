@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useSpring } from 'framer-motion';
@@ -9,11 +9,9 @@ import { LocalTimeClock } from './LocalTimeClock';
 
 interface NavigationShellProps {
   children: React.ReactNode;
-  interVariable: string;
-  monoVariable: string;
 }
 
-export function NavigationShell({ children, interVariable, monoVariable }: NavigationShellProps) {
+export function NavigationShell({ children }: NavigationShellProps) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -22,12 +20,8 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
   });
 
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
+  const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null);
+  const isMobileMenuOpen = menuOpenPath === pathname;
 
   const navLinks = [
     { path: '/', label: 'Home' },
@@ -40,7 +34,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
   ];
 
   return (
-    <div className={`${interVariable} ${monoVariable} font-sans min-h-screen flex flex-col bg-background text-primary selection:bg-accent/30 selection:text-accent-light`}>
+    <div className="font-sans min-h-screen flex flex-col bg-background text-primary selection:bg-accent/30 selection:text-accent-light">
       {/* Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent via-teal-300 to-indigo-400 origin-left z-50 no-print"
@@ -68,6 +62,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
                 <Link
                   key={link.path}
                   href={link.path}
+                  onClick={() => setMenuOpenPath(null)}
                   className={`text-xs font-mono px-4 py-1.5 rounded-full transition-all duration-200 flex items-center gap-1.5 relative ${
                     isActive ? 'text-accent font-semibold bg-background border border-border shadow-sm' : 'text-secondary hover:text-primary'
                   }`}
@@ -91,9 +86,11 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
 
           {/* Mobile Nav Toggle */}
           <button
-            className="md:hidden p-2 -mr-2 text-primary focus:outline-none"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 -mr-2 text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+            onClick={() => setMenuOpenPath(isMobileMenuOpen ? null : pathname)}
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav"
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -101,13 +98,18 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
 
         {/* Mobile Nav Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-surface/95 backdrop-blur-2xl border-b border-border px-6 py-6 flex flex-col gap-4 shadow-2xl">
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            className="md:hidden absolute top-16 left-0 right-0 bg-surface/95 backdrop-blur-2xl border-b border-border px-6 py-6 flex flex-col gap-4 shadow-2xl"
+          >
             {navLinks.map((link, i) => {
               const isActive = pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   href={link.path}
+                  onClick={() => setMenuOpenPath(null)}
                   className={`text-base font-mono transition-colors flex items-center gap-3 p-2 rounded-lg ${
                     isActive ? 'text-accent font-semibold bg-background border border-border' : 'text-secondary'
                   }`}
@@ -117,7 +119,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
                 </Link>
               );
             })}
-          </div>
+          </nav>
         )}
       </header>
 
@@ -151,7 +153,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
               <a
                 href="https://linkedin.com/in/vallabhkul953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hover:text-accent transition-colors"
               >
                 LinkedIn
@@ -159,7 +161,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
               <a
                 href="https://github.com/vallabhkulkarni953"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hover:text-accent transition-colors"
               >
                 GitHub
@@ -169,7 +171,7 @@ export function NavigationShell({ children, interVariable, monoVariable }: Navig
         </div>
 
         <div className="max-w-6xl mx-auto px-6 mt-8 pt-6 border-t border-border/40 text-center md:text-left text-xs text-secondary font-mono flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div>
+          <div suppressHydrationWarning>
             &copy; {new Date().getFullYear()} Vallabh Kulkarni. All rights reserved.
           </div>
           <div className="text-tertiary">

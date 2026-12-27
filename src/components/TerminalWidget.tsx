@@ -18,7 +18,7 @@ export function TerminalWidget() {
         <div className="space-y-1.5 text-xs font-mono text-secondary">
           <p className="text-accent font-semibold">Vallabh Kulkarni Shell v2.4.0</p>
           <p>Software Engineer | Enterprise Automation | AI Systems</p>
-          <p className="text-tertiary">Type <span className="text-accent">'help'</span> or click buttons below for available commands.</p>
+          <p className="text-tertiary">Type <span className="text-accent">&apos;help&apos;</span> or click buttons below for available commands.</p>
         </div>
       )
     }
@@ -74,8 +74,8 @@ export function TerminalWidget() {
         res = (
           <div className="space-y-1 text-xs font-mono text-secondary">
             <p>📧 Email: <a href="mailto:vallabhkul953@gmail.com" className="text-accent underline">vallabhkul953@gmail.com</a></p>
-            <p>💼 LinkedIn: <a href="https://linkedin.com/in/vallabhkul953" target="_blank" rel="noreferrer" className="text-accent underline">linkedin.com/in/vallabhkul953</a></p>
-            <p>💻 GitHub: <a href="https://github.com/vallabhkulkarni953" target="_blank" rel="noreferrer" className="text-accent underline">github.com/vallabhkulkarni953</a></p>
+            <p>💼 LinkedIn: <a href="https://linkedin.com/in/vallabhkul953" target="_blank" rel="noopener noreferrer" className="text-accent underline">linkedin.com/in/vallabhkul953</a></p>
+            <p>💻 GitHub: <a href="https://github.com/vallabhkulkarni953" target="_blank" rel="noopener noreferrer" className="text-accent underline">github.com/vallabhkulkarni953</a></p>
           </div>
         );
         break;
@@ -85,7 +85,7 @@ export function TerminalWidget() {
       default:
         res = (
           <p className="text-xs font-mono text-rose-400">
-            Command not recognized: '{cleanCmd}'. Type <span className="text-accent underline cursor-pointer" onClick={() => handleCommand('help')}>'help'</span> for options.
+            Command not recognized: &apos;{cleanCmd}&apos;. Type <span className="text-accent underline cursor-pointer" onClick={() => handleCommand('help')}>&apos;help&apos;</span> for options.
           </p>
         );
     }
@@ -101,9 +101,14 @@ export function TerminalWidget() {
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('vallabhkul953@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard?.writeText('vallabhkul953@gmail.com')
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {
+        // Clipboard unavailable in this context
+      });
   };
 
   return (
@@ -144,6 +149,7 @@ export function TerminalWidget() {
           <span className="text-accent font-bold">&gt;</span>
           <input
             type="text"
+            aria-label="Terminal command input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type 'help' or click quick options below..."

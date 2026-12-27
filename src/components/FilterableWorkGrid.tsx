@@ -6,16 +6,22 @@ import { CheckCircle2 } from 'lucide-react';
 export function FilterableWorkGrid() {
   const [activeTab, setActiveTab] = useState<'all' | 'ai' | 'automation' | 'data'>('all');
 
+  const tabs: Array<{ id: 'all' | 'ai' | 'automation' | 'data'; label: string }> = [
+    { id: 'all', label: 'All Deployments' },
+    { id: 'ai', label: 'AI & Machine Learning' },
+    { id: 'automation', label: 'Enterprise Automation' },
+    { id: 'data', label: 'Data Infrastructure' },
+  ];
+
   const projects = [
     {
       id: "sendblue-sms",
       category: "ai",
-      client: "Dandy",
       title: "SendBlue SMS Training Confirmation Platform",
       role: "Lead Integration & Systems Developer",
       badge: "AI & Communication",
       summary:
-        "Automated SMS training confirmation platform for Dandy, enabling intelligent outreach, reminders, rescheduling, and AI-powered response processing.",
+        "Automated SMS training confirmation platform for a Silicon Valley enterprise client, enabling intelligent outreach, reminders, rescheduling, and AI-powered response processing.",
       stack: ["Workato", "Salesforce", "Sendblue", "Gemini API", "REST APIs"],
       highlights: [
         "Designed and developed custom SendBlue SDK Connector with 10+ reusable REST API actions, webhook triggers, and resilient retry mechanisms for 429 rate limits.",
@@ -27,7 +33,6 @@ export function FilterableWorkGrid() {
     {
       id: "forma-ai",
       category: "data",
-      client: "Dandy",
       title: "Forma AI Compensation Data Platform",
       role: "Backend & Data Pipeline Engineer",
       badge: "Data Infrastructure",
@@ -44,7 +49,6 @@ export function FilterableWorkGrid() {
     {
       id: "o2c-optimization",
       category: "automation",
-      client: "Fastly",
       title: "Order-to-Cash (O2C) Enterprise Optimization",
       role: "Integration Engineer",
       badge: "ERP & Revenue Systems",
@@ -67,15 +71,10 @@ export function FilterableWorkGrid() {
     <div className="space-y-8">
       {/* Category Tabs */}
       <div className="flex flex-wrap items-center gap-2 p-1.5 bg-surface/80 border border-border rounded-xl w-fit">
-        {[
-          { id: 'all', label: 'All Deployments' },
-          { id: 'ai', label: 'AI & Machine Learning' },
-          { id: 'automation', label: 'Enterprise Automation' },
-          { id: 'data', label: 'Data Infrastructure' },
-        ].map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
+            onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all ${
               activeTab === tab.id
                 ? 'bg-accent text-background font-bold shadow-md shadow-accent/20'
@@ -99,7 +98,7 @@ export function FilterableWorkGrid() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10">
               <div className="flex items-center gap-3">
                 <span className="px-3 py-1 rounded-md bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-semibold">
-                  Client: {project.client}
+                  Enterprise Client
                 </span>
                 <span className="px-3 py-1 rounded-md bg-background border border-border text-secondary font-mono text-xs">
                   {project.badge}

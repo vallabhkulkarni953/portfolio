@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PageTransition } from "@/src/components/PageTransition";
+import { safeJsonLd } from "@/src/lib/jsonLd";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -90,7 +91,7 @@ export function ComparisonClient() {
     <PageTransition>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(comparisonSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(comparisonSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">

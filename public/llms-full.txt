@@ -5,7 +5,7 @@ Vallabh Kulkarni is an Associate Software Engineer with expertise in Enterprise 
 
 ## Detailed Enterprise Case Studies
 
-### 1. Dandy: SendBlue SMS Training Confirmation Platform
+### 1. SendBlue SMS Training Confirmation Platform
 - **Role**: Lead Integration & Systems Developer
 - **Stack**: Workato, Salesforce, Sendblue, Gemini API, REST APIs
 - **Deliverables**:
@@ -14,7 +14,7 @@ Vallabh Kulkarni is an Associate Software Engineer with expertise in Enterprise 
   - Gemini API integration to automatically classify inbound SMS into Confirmed, Reschedule, and Unconfirmed.
   - Zero-data-loss migration into Workato Version 2 with rollback safeguards.
 
-### 2. Dandy: Forma AI Compensation Data Platform
+### 2. Forma AI Compensation Data Platform
 - **Role**: Backend & Data Pipeline Engineer
 - **Stack**: Workato, Salesforce, UKG, BigQuery, AWS S3, IAM Roles
 - **Deliverables**:
@@ -23,7 +23,7 @@ Vallabh Kulkarni is an Associate Software Engineer with expertise in Enterprise 
   - Eliminated 90-minute workflow timeouts using asynchronous child functions across 5 Salesforce objects.
   - BigQuery historical snapshot workflows for quarterly compensation reporting.
 
-### 3. Fastly: Order-to-Cash (O2C) Enterprise Optimization
+### 3. Order-to-Cash (O2C) Enterprise Optimization
 - **Role**: Integration Engineer
 - **Stack**: Workato, LogiSense, NetSuite, Salesforce, REST APIs
 - **Deliverables**:
